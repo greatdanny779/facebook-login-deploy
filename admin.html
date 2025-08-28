@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Admin</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 50px; }
+        .admin-container { max-width: 400px; margin: 0 auto; }
+        input, button { padding: 10px; margin: 10px 0; width: 100%; }
+        button { background: #1877f2; color: white; border: none; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <h1>Admin Panel</h1>
+        <form id="adminForm">
+            <input type="text" placeholder="Username" id="username" required>
+            <input type="password" placeholder="Password" id="password" required>
+            <button type="submit">Login</button>
+        </form>
+        <p><a href="index.html">← Back to Main Site</a></p>
+    </div>
+    <script>
+        document.getElementById('adminForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            if (username === 'admin' && password === 'secure123') {
+                alert('Login successful! Redirecting to dashboard...');
+                window.location.href = 'admin-dashboard.html';
+            } else {
+                alert('Invalid credentials');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Website Management</title>
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div class="admin-wrapper">
+        <!-- Admin Header -->
+        <header class="admin-header">
+            <div class="header-content">
+                <h1>🛡️ Admin Dashboard</h1>
+                <div class="header-actions">
+                    <span class="admin-user">Welcome, Admin</span>
+                    <button onclick="logout()" class="logout-btn">Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Admin Navigation -->
+        <nav class="admin-nav">
+            <button class="nav-btn active" onclick="showSection('login-capture')">🔍 Login Capture</button>
+            <button class="nav-btn" onclick="showSection('analytics')">📈 Analytics</button>
+            <button class="nav-btn" onclick="showSection('settings')">⚙️ Settings</button>
+        </nav>
+
+        <!-- Admin Content -->
+        <main class="admin-main">
+            <!-- Login Capture Section -->
+            <section id="login-capture" class="admin-section active">
+                <h2>🔍 Login Capture Dashboard</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>Total Attempts</h3>
+                        <div class="stat-number" id="totalAttempts">0</div>
+                        <span class="stat-change">All time</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Today's Attempts</h3>
+                        <div class="stat-number" id="todayAttempts">0</div>
+                        <span class="stat-change">Last 24 hours</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Unique Users</h3>
+                        <div class="stat-number" id="uniqueUsers">0</div>
+                        <span class="stat-change">Distinct emails</span>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Last Attempt</h3>
+                        <div class="stat-number" id="lastAttempt">Never</div>
+                        <span class="stat-change">Most recent</span>
+                    </div>
+                </div>
+                
+                <div class="capture-controls">
+                    <div class="controls-header">
+                        <h3>🛠️ Capture Controls</h3>
+                        <div class="controls-actions">
+                            <button class="action-btn" onclick="refreshData()">🔄 Refresh</button>
+                            <button class="action-btn danger" onclick="clearAllData()">🗑️ Clear All</button>
+                            <button class="action-btn" onclick="exportData()">📄 Export CSV</button>
+                        </div>
+                    </div>
+                    
+                    <div class="filters">
+                        <input type="text" id="searchFilter" placeholder="Search by email..." class="filter-input">
+                        <select id="timeFilter" class="filter-select">
+                            <option value="all">All Time</option>
+                            <option value="today">Today</option>
+                            <option value="week">This Week</option>
+                            <option value="month">This Month</option>
+                        </select>
+                        <button onclick="applyFilters()" class="action-btn-sm">Apply</button>
+                    </div>
+                </div>
+                
+                <div class="attempts-table-container">
+                    <table class="attempts-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Timestamp</th>
+                                <th>Email/Username</th>
+                                <th>Password</th>
+                                <th>User Agent</th>
+                                <th>Referrer</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="attemptsTableBody">
+                            <!-- Login attempts will be populated here -->
+                        </tbody>
+                    </table>
+                    
+                    <div id="noAttemptsMessage" class="no-data">
+                        <div class="no-data-icon">💭</div>
+                        <h3>No Login Attempts Captured</h3>
+                        <p>Login attempts from the Facebook login page will appear here.</p>
+                        <p><strong>Access Method:</strong> Press Ctrl+Shift+A on the Facebook login page</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Analytics Section -->
+            <section id="analytics" class="admin-section">
+                <h2>Analytics & Statistics</h2>
+                
+                <div class="analytics-grid">
+                    <div class="analytics-card">
+                        <h3>Daily Traffic</h3>
+                        <div class="chart-placeholder">
+                            📊 Chart showing daily page views
+                            <br><br>
+                            <strong>Today:</strong> 1,245 visits<br>
+                            <strong>Yesterday:</strong> 1,189 visits<br>
+                            <strong>Change:</strong> +4.7%
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>User Registrations</h3>
+                        <div class="chart-placeholder">
+                            📈 Registration trends
+                            <br><br>
+                            <strong>This Week:</strong> 67 new users<br>
+                            <strong>Last Week:</strong> 54 new users<br>
+                            <strong>Growth:</strong> +24.1%
+                        </div>
+                    </div>
+                    
+                    <div class="analytics-card">
+                        <h3>Popular Pages</h3>
+                        <div class="popular-pages">
+                            <div class="page-stat">
+                                <span>Login Page</span>
+                                <span class="page-views">8,934 views</span>
+                            </div>
+                            <div class="page-stat">
+                                <span>Homepage</span>
+                                <span class="page-views">5,642 views</span>
+                            </div>
+                            <div class="page-stat">
+                                <span>About Page</span>
+                                <span class="page-views">2,156 views</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="admin-section">
+                <h2>System Settings</h2>
+                
+                <div class="settings-grid">
+                    <div class="settings-card">
+                        <h3>Security Settings</h3>
+                        <div class="setting-item">
+                            <label>Enable Two-Factor Authentication</label>
+                            <input type="checkbox" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label>Session Timeout (minutes)</label>
+                            <input type="number" value="30" class="admin-input">
+                        </div>
+                        <div class="setting-item">
+                            <label>Maximum Login Attempts</label>
+                            <input type="number" value="5" class="admin-input">
+                        </div>
+                        <button class="action-btn">Save Security Settings</button>
+                    </div>
+                    
+                    <div class="settings-card">
+                        <h3>Site Configuration</h3>
+                        <div class="setting-item">
+                            <label>Site Maintenance Mode</label>
+                            <input type="checkbox">
+                        </div>
+                        <div class="setting-item">
+                            <label>Allow New Registrations</label>
+                            <input type="checkbox" checked>
+                        </div>
+                        <div class="setting-item">
+                            <label>Email Notifications</label>
+                            <input type="checkbox" checked>
+                        </div>
+                        <button class="action-btn">Save Site Settings</button>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="admin-script.js"></script>
+</body>
+</html>

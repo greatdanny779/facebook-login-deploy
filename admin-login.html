@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Login</title>
+    <link rel="stylesheet" href="admin-styles.css">
+</head>
+<body>
+    <div class="admin-login-container">
+        <div class="login-card">
+            <div class="admin-header">
+                <h1>🔐 Admin Panel</h1>
+                <p>Website Management Portal</p>
+            </div>
+            
+            <form id="adminLoginForm">
+                <div class="form-group">
+                    <label for="adminUsername">Admin Username</label>
+                    <input type="text" id="adminUsername" class="admin-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="adminPassword">Admin Password</label>
+                    <input type="password" id="adminPassword" class="admin-input" required>
+                </div>
+                
+                <button type="submit" class="admin-login-btn">Access Admin Panel</button>
+            </form>
+            
+            <div class="login-info">
+                <p><strong>Security Notice:</strong></p>
+                <p>Authorized access only. All login attempts are monitored.</p>
+            </div>
+        </div>
+        
+        <div class="back-to-site">
+            <a href="index.html">← Back to Main Site</a>
+        </div>
+    </div>
+    
+    <script src="admin-script.js"></script>
+</body>
+</html>
